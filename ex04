@@ -1,0 +1,48 @@
+import java.util.Scanner;
+public class Ex04Session03 {
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Nhập tên người nộp đơn: ");
+        String fullname =  sc.nextLine();
+        System.out.println("Nhập tuổi: ");
+        int age = Integer.parseInt(sc.nextLine());
+        System.out.println("Nhập thu nhập ròng tháng: ");
+        double mothlyIncome = Double.parseDouble(sc.nextLine());
+        System.out.println("Khách hàng có nợ xấu không:(True/False) ");
+        boolean hasBadDebt = sc.hasNextBoolean();
+
+        boolean isApproved = false;
+        double creditlimit = 0;
+
+        if(age < 20 || age > 60){
+            System.out.println("Ngoài Độ tuổi quy định");
+        } else if (hasBadDebt == true) {
+            System.out.println("Lịch sử tín dụng nợ xấu");
+        } else if (mothlyIncome < 10000000) {
+            System.out.println("Thu nhaapjj dưới mức tối thiểu 10m");
+        }else {
+            isApproved = true;
+            System.out.println("Phê duyệt hồ sơ");
+            creditlimit = mothlyIncome * 3;
+        }
+        System.out.printf("""
+                +-------------------------------------------------------+
+                |              KẾT QUẢ THẨM ĐỊNH TÍN DỤNG               |
+                +-------------------------------------------------------+
+                | Người nộp đơn:               %s            |
+                | Tuổi:                        %d tuổi                  |
+                | Thu nhập tháng:              %.2f VNĐ        |
+                | Trạng thái nợ xấu:           %s                 |
+                |-------------------------------------------------------|
+                | KẾT QUẢ PHÊ DUYỆT:           ĐẠT YÊU CẦU              |
+                | HẠN MỨC THẺ ĐƯỢC CẤP:        %.2f VNĐ        |
+                +-------------------------------------------------------+
+                """,
+                fullname,
+                age,
+                mothlyIncome,
+                hasBadDebt,
+                creditlimit);
+    }
+}
